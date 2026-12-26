@@ -1,0 +1,22 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><title>迁移核对报告</title>
+<meta name="viewport" content="width=device-width,initial-scale=1"><style>
+body{font:15px/1.6 -apple-system,"PingFang SC","Microsoft YaHei",sans-serif;margin:24px auto;max-width:1000px;padding:0 16px;color:#222}
+h1{font-size:22px}h2{font-size:17px;margin:28px 0 4px}small{font-size:13px;font-weight:normal}.ok{color:#15803d}.bad{color:#b91c1c}
+p{margin:2px 0}.n{color:#666}.t{overflow-x:auto;margin-top:8px}table{border-collapse:collapse;width:100%}
+th,td{border-bottom:1px solid #e5e7eb;padding:7px 10px;text-align:left;vertical-align:top}th{background:#f6f7f9;white-space:nowrap}
+</style></head><body><h1>迁移核对报告</h1>
+<p>共 8 张表，5 张有问题。每种差异最多列几条样例，总数以每张表的小结为准。报告里有真实数据，别往外发。</p>
+<h2>coupons <small class="bad">有问题</small></h2><p>旧库 1 行，新库 0 行</p><p class="bad">新库没有这张表</p><h2>feature_flags <small class="n">没比</small></h2><p>旧库 0 行，新库 0 行</p><p class="n">旧库没有这张表，是新加的</p><h2>odd_types <small class="ok">一致</small></h2><p>旧库 3 行，新库 3 行</p><p class="n">「b」类型变了：bit(64) → bigint unsigned</p><h2>op_log <small class="bad">有问题</small></h2><p>旧库 2 行，新库 1 行</p><p class="bad">旧库这张表没有主键，没法逐行配对，只数了行数</p><h2>order_items <small class="bad">有问题</small></h2><p>旧库 4 行，新库 5 行，主键重复 1</p><p class="bad">新库的主键不一样：旧库是（order_no、seq），新库没有主键</p><div class="t"><table><tr><th>差异</th><th>主键</th><th>列</th><th>旧库</th><th>新库</th></tr><tr><td>新库主键重复</td><td>D002 / 1</td><td></td><td></td><td></td></tr>
+</table></div>
+<h2>orders <small class="bad">有问题</small></h2><p>旧库 4 行，新库 4 行，内容不同 1</p><p class="bad">新库少了「remark」这一列</p><p>哪些列不同：amount 1 行</p><p class="n">「amount」类型变了：decimal(10,2) → decimal(10,1)</p><div class="t"><table><tr><th>差异</th><th>主键</th><th>列</th><th>旧库</th><th>新库</th></tr><tr><td>内容不同</td><td>D002</td><td>amount</td><td>「59.95」</td><td>「60」</td></tr>
+</table></div>
+<h2>regions <small class="ok">一致</small></h2><p>旧库 2 行，新库 2 行</p><p class="n">「area」类型变了：decimal(10,2) → decimal(12,3)</p><p class="n">「stamp」类型变了：timestamp → datetime</p><h2>users <small class="bad">有问题</small></h2><p>旧库 5 行，新库 5 行，缺 1，多 1，内容不同 3</p><p>哪些列不同：created_at 1 行，email 1 行，nick 3 行，vip 1 行</p><p class="n">「id」类型变了：int → bigint</p><p class="n">「nick」类型变了：varchar(50) → varchar(10)</p><p class="n">「created_at」类型变了：datetime → datetime(3)</p><p class="n">「updated_at」按配置没有比</p><p class="n">新库多了「level」这一列，没有比</p><div class="t"><table><tr><th>差异</th><th>主键</th><th>列</th><th>旧库</th><th>新库</th></tr><tr><td>内容不同</td><td>2</td><td>nick</td><td>「阿笠🍉」</td><td>「阿笠?」</td></tr>
+<tr><td>内容不同</td><td>2</td><td>email</td><td>NULL</td><td>（空字符串）</td></tr>
+<tr><td>内容不同</td><td>2</td><td>created_at</td><td>「2025-03-02 23:30:00」</td><td>「2025-03-02 15:30:00」</td></tr>
+<tr><td>内容不同</td><td>3</td><td>nick</td><td>「一个名字特别特别长的用户」</td><td>「一个名字特别特别长的」</td></tr>
+<tr><td>内容不同</td><td>3</td><td>vip</td><td>「2」</td><td>「1」</td></tr>
+<tr><td>内容不同</td><td>4</td><td>nick</td><td>「老王 」</td><td>「老王」</td></tr>
+<tr><td>新库缺这一行</td><td>10</td><td></td><td></td><td></td></tr>
+<tr><td>新库多这一行</td><td>11</td><td></td><td></td><td></td></tr>
+</table></div>
+</body></html>
